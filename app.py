@@ -54,20 +54,64 @@ def create_app():
     with app.app_context():
         db.create_all()
         
+        # ============================
+        # 기본 관리자 계정 생성
+        # ============================
+
         if not User.query.filter_by(username='admin').first():
+
             default_admin = User(
                 username='admin',
                 password_hash=generate_password_hash('admin1234'),
-                nickname='관리자',
+                nickname='심연우',
                 rating=1500,
                 role='admin'
             )
-            db.session.add(default_admin)
-            db.session.commit()
 
+            db.session.add(default_admin)
+
+
+
+        # ============================
+        # 친구 계정 7명 생성
+        # ============================
+
+        friends = [
+            ('friend1', '고재희'),
+            ('friend2', '변지원'),
+            ('friend3', '성진모'),
+            ('friend4', '정진호'),
+            ('friend5', '한수호'),
+            ('friend6', '강윤'),
+            ('friend7', '김라희')
+        ]
+
+
+        for username, nickname in friends:
+
+            if not User.query.filter_by(username=username).first():
+
+                user = User(
+                    username=username,
+                    password_hash=generate_password_hash('1234'),
+                    nickname=nickname,
+                    rating=1500,
+                    role='user'
+                )
+
+                db.session.add(user)
+
+
+
+        # 한 번에 저장
+
+        db.session.commit()
     return app
 
+
+
 app = create_app()
+
 
 if __name__ == "__main__":
     app.run(debug=True)
