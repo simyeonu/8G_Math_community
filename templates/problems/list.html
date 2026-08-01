@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}문제 목록 - 8G Math Community{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📌 수학 문제 게시판</h2>
+    <p>문제를 선택하여 풀이를 제출하고 Elo 레이팅을 올려보세요.</p>
+</div>
+
+{% if problems %}
+<div class="problem-grid">
+    {% for problem in problems %}
+    <div class="card problem-card">
+        <div class="problem-card-header">
+            <span class="badge badge-difficulty">Elo {{ problem.difficulty }}</span>
+            {% if problem.is_expired() %}
+                <span class="badge badge-expired">마감됨</span>
+            {% else %}
+                <span class="badge badge-active">진행중</span>
+            {% endif %}
+        </div>
+        
+        <h3 class="problem-card-title">
+            <a href="{{ url_for('problems.detail', problem_id=problem.id) }}">{{ problem.title }}</a>
+        </h3>
+
+        <div class="problem-card-tags">
+            {% for tag in problem.get_tag_list() %}
+                <span class="tag">#{{ tag }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="problem-card-footer">
+            <span class="author">작성자: {{ problem.author.nickname }}</span>
+            <span class="due">
+                {% if problem.due_date %}
+                    마감: {{ problem.due_date.strftime('%m/%d %H:%M') }}
+                {% else %}
+                    상시 채점
+                {% endif %}
+            </span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center" style="padding: 40px;">
+    <p>현재 등록된 문제가 없습니다.</p>
+</div>
+{% endif %}
+{% endblock %}

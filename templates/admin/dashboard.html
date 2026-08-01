@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}관리자 대시보드 - 8G Math Community{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h2>⚙️ 관리자 대시보드</h2>
+    <a href="{{ url_for('admin.create_problem') }}" class="btn btn-primary">+ 새 문제 등록</a>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <h3>등록된 문제 목록 (총 {{ problems|length }}개)</h3>
+    {% if problems %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>제목</th>
+                <th>난이도</th>
+                <th>등록일</th>
+                <th>마감 기한</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for problem in problems %}
+            <tr>
+                <td>#{{ problem.id }}</td>
+                <td>
+                    <a href="{{ url_for('problems.detail', problem_id=problem.id) }}">
+                        <strong>{{ problem.title }}</strong>
+                    </a>
+                </td>
+                <td><span class="badge badge-difficulty">{{ problem.difficulty }}</span></td>
+                <td>{{ problem.created_at.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    {% if problem.due_date %}
+                        {{ problem.due_date.strftime('%Y-%m-%d %H:%M') }}
+                    {% else %}
+                        기한 없음
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('problems.detail', problem_id=problem.id) }}" class="btn btn-outline btn-sm">보기</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="text-muted">아직 등록된 문제가 없습니다. 새로운 문제를 등록해 보세요!</p>
+    {% endif %}
+</div>
+{% endblock %}

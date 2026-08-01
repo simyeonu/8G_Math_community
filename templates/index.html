@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}홈 - 8G Math Community{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <h1>8G Math Community</h1>
+    <p>치열하게 고민하고, 정교하게 풀이하며, 레이팅을 올려보세요.</p>
+</section>
+
+<div class="grid-cards">
+    <div class="card">
+        <h3>🎯 오늘의 문제</h3>
+        <p>새로운 난이도 1800 Elo 문제가 등록되었습니다.</p>
+        <span class="latex-demo">$$E = mc^2 \quad \text{and} \quad \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$$</span>
+    </div>
+    <div class="card">
+        <h3>🏆 TOP 랭킹</h3>
+        <p>현재 1위: <strong>UserA</strong> (1850 Rating)</p>
+    </div>
+</div>
+{% endblock %}
