@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+
+    <h2 class="mb-4">
+        📝 제출 상세
+    </h2>
+
+
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            문제 정보
+        </div>
+
+
+        <div class="card-body">
+
+
+            <h4>
+                {{ submission.problem.title }}
+            </h4>
+
+
+            <p>
+                작성자:
+                <strong>
+                    {{ submission.user.nickname }}
+                </strong>
+            </p>
+
+
+            <p>
+                제출 시간:
+                {{ submission.created_at.strftime(
+                    '%Y-%m-%d %H:%M'
+                ) }}
+            </p>
+
+
+            <p>
+                현재 상태:
+
+                {% if submission.status == 'WAITING' %}
+
+                    <span class="badge bg-warning text-dark">
+                        대기중
+                    </span>
+
+
+                {% elif submission.status == 'CORRECT' %}
+
+                    <span class="badge bg-success">
+                        정답
+                    </span>
+
+
+                {% elif submission.status == 'WRONG' %}
+
+                    <span class="badge bg-danger">
+                        오답
+                    </span>
+
+                {% endif %}
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            제출한 풀이
+        </div>
+
+
+        <div class="card-body">
+
+
+            <div style="
+                white-space: pre-wrap;
+            ">
+
+                {{ submission.content }}
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+
+
+    {% if submission.file_path %}
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            첨부 파일
+        </div>
+
+
+        <div class="card-body">
+
+
+            <a href="{{ submission.file_path }}"
+               class="btn btn-secondary">
+
+                파일 확인
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+    {% endif %}
+
+
+
+
+
+    <div class="card">
+
+        <div class="card-header">
+            채점
+        </div>
+
+
+        <div class="card-body">
+
+
+            <form method="POST"
+                  action="{{ url_for(
+                    'admin.grade_submission',
+                    submission_id=submission.id
+                  ) }}">
+
+
+
+                <button
+                    type="submit"
+                    name="status"
+                    value="CORRECT"
+                    class="btn btn-success me-2">
+
+                    ✅ 정답 처리
+
+                </button>
+
+
+
+                <button
+                    type="submit"
+                    name="status"
+                    value="WRONG"
+                    class="btn btn-danger">
+
+                    ❌ 오답 처리
+
+                </button>
+
+
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+{% endblock %}

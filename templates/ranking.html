@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+
+    <!-- 제목 -->
+
+    <div class="text-center mb-4">
+
+        <h1>
+            🏆 8G Math Ranking
+        </h1>
+
+        <p class="text-muted">
+            Elo Rating 기준 전체 순위
+        </p>
+
+    </div>
+
+
+
+
+    <!-- 내 순위 -->
+
+    <div class="alert alert-primary text-center">
+
+
+        현재 순위
+
+        <strong>
+            #{{ my_rank }}
+        </strong>
+
+
+        /
+
+        {{ total_users }}명
+
+
+    </div>
+
+
+
+
+
+    <!-- 랭킹 테이블 -->
+
+    <div class="card shadow">
+
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+
+                <table class="table table-hover text-center">
+
+
+                    <thead class="table-dark">
+
+
+                        <tr>
+
+                            <th>
+                                순위
+                            </th>
+
+
+                            <th>
+                                닉네임
+                            </th>
+
+
+                            <th>
+                                Rating
+                            </th>
+
+
+                            <th>
+                                등급
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                    {% for item in rankings %}
+
+
+                        <tr>
+
+
+                            <td>
+
+
+                                {% if item.rank == 1 %}
+
+                                    🥇
+
+                                {% elif item.rank == 2 %}
+
+                                    🥈
+
+                                {% elif item.rank == 3 %}
+
+                                    🥉
+
+                                {% else %}
+
+                                    {{ item.rank }}
+
+                                {% endif %}
+
+
+                            </td>
+
+
+
+                            <td>
+
+
+                                {{ item.user.nickname }}
+
+
+                                {% if item.user.id == current_user.id %}
+
+                                    <span class="badge bg-primary">
+                                        YOU
+                                    </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+
+
+                            <td>
+
+
+                                <strong>
+
+                                    {{ item.user.rating }}
+
+                                </strong>
+
+
+                            </td>
+
+
+
+
+                            <td>
+
+
+                                {% if item.tier == "Diamond" %}
+
+
+                                    <span class="badge bg-info">
+
+                                        Diamond
+
+                                    </span>
+
+
+
+                                {% elif item.tier == "Platinum" %}
+
+
+                                    <span class="badge bg-dark">
+
+                                        Platinum
+
+                                    </span>
+
+
+
+                                {% elif item.tier == "Gold" %}
+
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        Gold
+
+                                    </span>
+
+
+
+                                {% elif item.tier == "Silver" %}
+
+
+                                    <span class="badge bg-secondary">
+
+                                        Silver
+
+                                    </span>
+
+
+
+                                {% else %}
+
+
+                                    <span class="badge bg-danger">
+
+                                        Bronze
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                    {% endfor %}
+
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

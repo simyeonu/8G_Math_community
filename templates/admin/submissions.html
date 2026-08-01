@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        📋 제출 관리
+    </h2>
+
+
+    {% if submissions %}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>#</th>
+                    <th>문제</th>
+                    <th>제출자</th>
+                    <th>상태</th>
+                    <th>제출 시간</th>
+                    <th>관리</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for submission in submissions %}
+
+            <tr>
+
+                <td>
+                    {{ submission.id }}
+                </td>
+
+
+                <td>
+
+                    <a href="{{ url_for(
+                        'problems.detail',
+                        problem_id=submission.problem.id
+                    ) }}">
+
+                        {{ submission.problem.title }}
+
+                    </a>
+
+                </td>
+
+
+                <td>
+
+                    {{ submission.user.nickname }}
+
+                </td>
+
+
+
+                <td>
+
+                    {% if submission.status == 'WAITING' %}
+
+                        <span class="badge bg-warning text-dark">
+                            대기중
+                        </span>
+
+
+                    {% elif submission.status == 'CORRECT' %}
+
+                        <span class="badge bg-success">
+                            정답
+                        </span>
+
+
+                    {% elif submission.status == 'WRONG' %}
+
+                        <span class="badge bg-danger">
+                            오답
+                        </span>
+
+
+                    {% endif %}
+
+                </td>
+
+
+
+                <td>
+
+                    {{ submission.created_at.strftime(
+                        '%Y-%m-%d %H:%M'
+                    ) }}
+
+                </td>
+
+
+
+                <td>
+
+                    <a href="{{ url_for(
+                        'admin.submission_detail',
+                        submission_id=submission.id
+                    ) }}"
+                       class="btn btn-sm btn-primary">
+
+                        확인
+
+                    </a>
+
+                </td>
+
+
+            </tr>
+
+
+            {% endfor %}
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+    {% else %}
+
+        <div class="alert alert-secondary">
+
+            아직 제출된 풀이가 없습니다.
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+{% endblock %}

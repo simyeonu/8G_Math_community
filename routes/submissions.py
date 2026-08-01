@@ -1,7 +1,34 @@
-from flask import Blueprint
+from flask import Blueprint, render_template
 
-submissions_bp = Blueprint('submissions', __name__, url_prefix='/submissions')
+from models import Submission
+
+
+submissions_bp = Blueprint(
+    'submissions',
+    __name__,
+    url_prefix='/submissions'
+)
+
+
+
+# ==================================
+# 전체 제출 내역
+# ==================================
 
 @submissions_bp.route('/')
 def list_submissions():
-    return "<h1>풀이 제출 목록 (Phase 4에서 구현 예정)</h1>"
+
+
+    submissions = (
+        Submission.query
+        .order_by(
+            Submission.created_at.desc()
+        )
+        .all()
+    )
+
+
+    return render_template(
+        'submissions/list.html',
+        submissions=submissions
+    )

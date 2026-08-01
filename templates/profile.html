@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- 프로필 카드 -->
+    <div class="card shadow mb-4">
+
+        <div class="card-body text-center">
+
+            <h2 class="mb-3">
+                {{ user.nickname }}
+            </h2>
+
+
+            <h4>
+                Rating
+            </h4>
+
+
+            <div class="display-4 fw-bold text-primary">
+
+                {{ user.rating }}
+
+            </div>
+
+
+            <p class="text-muted mt-2">
+
+                가입일 :
+                {{ user.created_at.strftime('%Y-%m-%d') }}
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Rating History -->
+
+    <div class="card shadow">
+
+
+        <div class="card-header">
+
+            <h4 class="mb-0">
+
+                최근 Rating 변화
+
+            </h4>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            {% if histories %}
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                날짜
+                            </th>
+
+                            <th>
+                                이전 Rating
+                            </th>
+
+                            <th>
+                                변화
+                            </th>
+
+                            <th>
+                                이후 Rating
+                            </th>
+
+                            <th>
+                                제출 번호
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                    {% for history in histories %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                {{ 
+                                history.created_at.strftime('%Y-%m-%d %H:%M')
+                                }}
+
+                            </td>
+
+
+
+                            <td>
+
+                                {{ history.before_rating }}
+
+                            </td>
+
+
+
+
+                            <td>
+
+                                {% if history.change > 0 %}
+
+                                <span class="badge bg-success">
+
+                                    +{{ history.change }}
+
+                                </span>
+
+
+                                {% else %}
+
+
+                                <span class="badge bg-danger">
+
+                                    {{ history.change }}
+
+                                </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+
+
+                            <td>
+
+                                {{ history.after_rating }}
+
+                            </td>
+
+
+
+
+                            <td>
+
+                                #{{ history.submission_id }}
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+            <p class="text-muted text-center">
+
+                아직 Rating 변화 기록이 없습니다.
+
+            </p>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

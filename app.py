@@ -4,6 +4,7 @@ from flask_login import LoginManager
 from werkzeug.security import generate_password_hash
 from config import Config
 from models import db, User
+from routes.profile import profile_bp
 
 login_manager = LoginManager()
 
@@ -38,6 +39,7 @@ def create_app():
     app.register_blueprint(submissions_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(ranking_bp)
+    app.register_blueprint(profile_bp)
 
     @app.route('/')
     def index():
